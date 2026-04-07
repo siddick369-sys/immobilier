@@ -1,0 +1,168 @@
+{% extends "base.html" %}
+
+{% block title %}{{ listing.title }} | LocaSafe{% endblock %}
+
+{% block body_class %}bg-surface font-body text-on-surface{% endblock %}
+
+{% block header %}
+<header class="bg-slate-50/80 dark:bg-slate-950/80 backdrop-blur-xl flex justify-between items-center px-6 py-4 w-full z-50 sticky top-0 shadow-none">
+  <div class="flex items-center gap-4">
+    <a href="javascript:history.back()" class="hover:bg-slate-200/50 transition-colors p-2 rounded-full active:scale-95 duration-150">
+      <span class="material-symbols-outlined text-blue-900 dark:text-blue-400">arrow_back</span>
+    </a>
+    <h1 class="font-bold font-headline text-blue-900 text-lg tracking-tight truncate max-w-[200px]">{{ listing.title }}</h1>
+  </div>
+  <div class="flex items-center gap-2">
+    {% if user == listing.owner %}
+    <a href="{% url 'listings:edit' listing.pk %}" class="hover:bg-slate-200/50 transition-colors p-2 rounded-full">
+      <span class="material-symbols-outlined text-blue-900 dark:text-blue-400">edit</span>
+    </a>
+    {% endif %}
+  </div>
+</header>
+{% endblock %}
+
+{% block bottom_nav %}{% endblock %}
+
+{% block content %}
+<main class="pb-32">
+  <!-- Image Carousel -->
+  <section class="relative w-full overflow-hidden">
+    {% with images=listing.images.all %}
+    {% if images %}
+    <div class="flex overflow-x-auto snap-x snap-mandatory hide-scrollbar gap-4 px-4 py-2">
+      {% for img in images %}
+      <div class="snap-center shrink-0 w-[85vw] h-[400px] rounded-[2rem] overflow-hidden relative bg-surface-container-low">
+        <img alt="{{ listing.title }}" class="w-full h-full object-cover"
+             src="{{ img.image.url }}"/>
+      </div>
+      {% endfor %}
+    </div>
+    {% if images.count > 1 %}
+    <div class="absolute bottom-8 right-12 bg-black/40 backdrop-blur-md px-3 py-1 rounded-full text-white text-xs font-medium">
+      1 / {{ images.count }}
+    </div>
+    {% endif %}
+    {% else %}
+    <div class="mx-4 my-2 h-[300px] rounded-[2rem] bg-surface-container-high flex items-center justify-center">
+      <span class="material-symbols-outlined text-7xl text-outline">home</span>
+    </div>
+    {% endif %}
+    {% endwith %}
+  </section>
+
+  <!-- Content -->
+  <div class="px-6 mt-8 space-y-8">
+    <!-- Price & Identity -->
+    <div class="flex flex-col gap-2">
+      <div class="flex items-center gap-2 flex-wrap">
+        {% if listing.is_verified %}
+        <div class="bg-secondary-container text-on-secondary-container px-3 py-1 rounded-full flex items-center gap-1 text-xs font-bold tracking-wide uppercase">
+          <span class="material-symbols-outlined text-[14px]" style="font-variation-settings: 'FILL' 1;">verified</span>
+          Verified by LocaSafe
+        </div>
+        {% endif %}
+        <div class="px-3 py-1 rounded-full text-xs font-bold {% if listing.is_available %}bg-secondary-container text-on-secondary-container{% else %}bg-surface-container-high text-outline{% endif %}">
+          {{ listing.get_status_display }}
+        </div>
+      </div>
+      <h2 class="font-headline font-extrabold text-4xl text-primary tracking-tight">
+        {{ listing.formatted_price }} FCFA<span class="text-on-surface-variant text-lg font-medium">/mo</span>
+      </h2>
+      <div class="flex items-center gap-1 text-on-surface-variant">
+        <span class="material-symbols-outlined text-sm">location_on</span>
+        <p class="font-medium text-sm">{{ listing.location }}</p>
+      </div>
+    </div>
+
+    <!-- Features -->
+    <div class="grid grid-cols-2 gap-4">
+      <div class="bg-surface-container-low p-4 rounded-2xl flex flex-col items-center gap-2">
+        <span class="material-symbols-outlined text-primary">home_work</span>
+        <span class="text-xs font-semibold text-on-surface-variant">{{ listing.get_property_type_display }}</span>
+      </div>
+      <div class="bg-surface-container-low p-4 rounded-2xl flex flex-col items-center gap-2">
+        <span class="material-symbols-outlined text-primary">location_city</span>
+        <span class="text-xs font-semibold text-on-surface-variant">{{ listing.location.city }}</span>
+      </div>
+    </div>
+
+    <!-- Description -->
+    <div class="space-y-4">
+      <h3 class="font-headline font-bold text-xl text-primary">Property Description</h3>
+      <div class="bg-surface-container-low p-6 rounded-[1.5rem]">
+        <p class="text-on-surface-variant leading-relaxed font-body text-base">{{ listing.description }}</p>
+      </div>
+    </div>
+
+    <!-- Owner Info -->
+    <div class="bg-surface-container-low p-6 rounded-2xl flex items-center gap-4">
+      <div class="h-12 w-12 rounded-full bg-primary-container flex items-center justify-center">
+        <span class="material-symbols-outlined text-on-primary-container" style="font-variation-settings: 'FILL' 1;">person</span>
+      </div>
+      <div>
+        <p class="text-xs font-label uppercase tracking-widest text-on-surface-variant">Listed by</p>
+        <p class="font-bold text-primary">{{ listing.owner.full_name }}</p>
+        {% if listing.owner.is_agent %}
+        <p class="text-xs text-on-surface-variant">Agent / Owner</p>
+        {% endif %}
+      </div>
+    </div>
+
+    <!-- Location Info -->
+    <div class="space-y-2">
+      <div class="flex justify-between items-end">
+        <h3 class="font-headline font-bold text-xl text-primary">Location</h3>
+        <p class="text-sm font-semibold text-primary">{{ listing.location }}</p>
+      </div>
+      <div class="h-48 w-full rounded-[2rem] overflow-hidden bg-surface-container-high relative flex items-center justify-center">
+        <div class="text-center text-on-surface-variant">
+          <span class="material-symbols-outlined text-5xl block mb-2">location_on</span>
+          <p class="font-medium">{{ listing.location.neighborhood }}, {{ listing.location.city }}</p>
+        </div>
+      </div>
+    </div>
+
+    {% if user == listing.owner %}
+    <div class="flex gap-3 pb-4">
+      <a href="{% url 'listings:edit' listing.pk %}"
+         class="flex-1 bg-surface-container-high text-primary font-bold py-4 rounded-2xl text-center">
+        Edit Listing
+      </a>
+      <form method="post" action="{% url 'listings:delete' listing.pk %}" class="flex-1" onsubmit="return confirm('Delete this listing?')">
+        {% csrf_token %}
+        <button type="submit" class="w-full bg-error-container text-on-error-container font-bold py-4 rounded-2xl">
+          Delete
+        </button>
+      </form>
+    </div>
+    {% endif %}
+  </div>
+</main>
+
+<!-- Sticky Bottom CTA -->
+<footer class="fixed bottom-0 left-0 w-full z-50 px-6 pb-10 pt-4 bg-white/80 dark:bg-slate-900/80 backdrop-blur-xl rounded-t-[2.5rem] shadow-[0_-8px_30px_rgb(0,0,0,0.06)]">
+  <div class="max-w-xl mx-auto flex items-center gap-4">
+    <div class="flex-1">
+      <p class="text-xs font-semibold text-on-surface-variant uppercase tracking-widest mb-1">Monthly Rent</p>
+      <p class="font-headline font-bold text-xl text-primary">{{ listing.formatted_price }} FCFA</p>
+    </div>
+    {% if show_phone %}
+    <a href="tel:{{ listing.contact_phone }}"
+       class="flex-[2] bg-gradient-to-r from-primary to-primary-container text-white py-4 px-6 rounded-2xl font-bold flex items-center justify-center gap-3 shadow-lg active:scale-95 transition-all">
+      <span class="material-symbols-outlined">call</span>
+      {{ listing.contact_phone }}
+    </a>
+    {% else %}
+    <a href="?show_phone=1"
+       class="flex-[2] bg-gradient-to-r from-primary to-primary-container text-white py-4 px-6 rounded-2xl font-bold flex items-center justify-center gap-3 shadow-lg active:scale-95 transition-all">
+      <span class="material-symbols-outlined">call</span>
+      Call Owner
+    </a>
+    {% endif %}
+    <a href="{% url 'listings:list' %}" class="bg-surface-container-high p-4 rounded-2xl text-primary flex items-center justify-center active:scale-95 transition-all">
+      <span class="material-symbols-outlined">arrow_back</span>
+    </a>
+  </div>
+</footer>
+{% endblock %}

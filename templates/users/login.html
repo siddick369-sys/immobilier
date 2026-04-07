@@ -1,0 +1,114 @@
+{% extends "base.html" %}
+
+{% block title %}LocaSafe | Secure Access{% endblock %}
+
+{% block body_class %}bg-background font-body text-on-surface antialiased{% endblock %}
+
+{% block header %}{% endblock %}
+{% block bottom_nav %}{% endblock %}
+
+{% block content %}
+<main class="min-h-screen flex flex-col items-center justify-center p-6 sm:p-8">
+  <!-- Brand Header -->
+  <header class="mb-12 flex flex-col items-center">
+    <div class="mb-4">
+      <h1 class="font-headline font-black text-3xl tracking-tight text-primary">LocaSafe</h1>
+    </div>
+    <p class="text-on-surface-variant font-medium text-center">Enter your details to secure your home</p>
+  </header>
+
+  <!-- Form Container -->
+  <div class="w-full max-w-md bg-surface-container-lowest rounded-3xl p-8 shadow-[0_24px_40px_rgba(25,28,29,0.04)] relative overflow-hidden">
+    <!-- Trust Badge -->
+    <div class="flex justify-center mb-8">
+      <div class="bg-secondary-container text-on-secondary-container px-4 py-1.5 rounded-full flex items-center gap-2">
+        <span class="material-symbols-outlined text-sm" style="font-variation-settings: 'FILL' 1;">verified_user</span>
+        <span class="text-xs font-semibold tracking-wide uppercase">Secured Authentication</span>
+      </div>
+    </div>
+
+    {% if form.non_field_errors %}
+    <div class="mb-4 bg-error-container text-on-error-container px-4 py-3 rounded-xl text-sm font-medium">
+      {% for error in form.non_field_errors %}{{ error }}{% endfor %}
+    </div>
+    {% endif %}
+
+    <form action="{% url 'users:login' %}{% if request.GET.next %}?next={{ request.GET.next }}{% endif %}" method="post" class="space-y-6">
+      {% csrf_token %}
+
+      <!-- Email Input -->
+      <div class="space-y-2">
+        <label class="block text-sm font-semibold text-on-surface ml-1" for="{{ form.username.id_for_label }}">Email</label>
+        <div class="relative group">
+          <div class="absolute inset-y-0 left-0 flex items-center pl-4 pointer-events-none text-on-surface-variant">
+            <span class="material-symbols-outlined text-lg">mail</span>
+          </div>
+          {{ form.username }}
+        </div>
+        {% if form.username.errors %}
+        <p class="text-xs text-error ml-1">{{ form.username.errors.0 }}</p>
+        {% endif %}
+      </div>
+
+      <!-- Password Input -->
+      <div class="space-y-2">
+        <div class="flex justify-between items-center px-1">
+          <label class="block text-sm font-semibold text-on-surface" for="{{ form.password.id_for_label }}">Password</label>
+        </div>
+        <div class="relative">
+          <div class="absolute inset-y-0 left-0 flex items-center pl-4 pointer-events-none text-on-surface-variant">
+            <span class="material-symbols-outlined text-lg">lock</span>
+          </div>
+          {{ form.password }}
+          <button class="absolute inset-y-0 right-0 flex items-center pr-4 text-on-surface-variant hover:text-primary transition-colors" type="button" onclick="togglePassword('{{ form.password.id_for_label }}', this)">
+            <span class="material-symbols-outlined text-lg">visibility</span>
+          </button>
+        </div>
+        {% if form.password.errors %}
+        <p class="text-xs text-error ml-1">{{ form.password.errors.0 }}</p>
+        {% endif %}
+      </div>
+
+      <!-- Submit -->
+      <div class="pt-4">
+        <button class="w-full primary-gradient text-on-primary font-headline font-bold text-lg py-4 rounded-2xl shadow-xl shadow-primary/10 hover:shadow-2xl active:scale-95 transition-all flex items-center justify-center gap-2" type="submit">
+          Log In
+          <span class="material-symbols-outlined">arrow_forward</span>
+        </button>
+      </div>
+    </form>
+
+    <!-- Register Link -->
+    <div class="mt-8 text-center">
+      <p class="text-sm text-on-surface-variant">
+        New to LocaSafe?
+        <a class="text-primary font-bold ml-1 hover:underline decoration-2 underline-offset-4" href="{% url 'users:register' %}">Create Account</a>
+      </p>
+    </div>
+  </div>
+
+  <footer class="mt-12 text-center max-w-xs">
+    <p class="text-[10px] text-outline font-medium tracking-widest uppercase">
+      © 2024 LocaSafe Cameroon. All property listings are verified.
+    </p>
+  </footer>
+
+  <!-- Decorative blurs -->
+  <div class="fixed top-[-10%] right-[-5%] w-64 h-64 bg-primary/5 rounded-full blur-[100px] pointer-events-none"></div>
+  <div class="fixed bottom-[-5%] left-[-5%] w-96 h-96 bg-secondary-container/10 rounded-full blur-[100px] pointer-events-none"></div>
+</main>
+
+<script>
+function togglePassword(id, btn) {
+  const input = document.getElementById(id);
+  const icon = btn.querySelector('.material-symbols-outlined');
+  if (input.type === 'password') {
+    input.type = 'text';
+    icon.textContent = 'visibility_off';
+  } else {
+    input.type = 'password';
+    icon.textContent = 'visibility';
+  }
+}
+</script>
+{% endblock %}

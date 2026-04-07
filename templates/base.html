@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html class="light" lang="en">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>{% block title %}LocaSafe | Find Trusted Rental Homes{% endblock %}</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;600;700;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+tailwind.config = {
+  darkMode: "class",
+  theme: {
+    extend: {
+      colors: {
+        "surface-container": "#edeeef",
+        "on-secondary-container": "#00714d",
+        "on-tertiary": "#ffffff",
+        "surface-container-lowest": "#ffffff",
+        "surface-dim": "#d9dadb",
+        "on-error-container": "#93000a",
+        "surface-container-highest": "#e1e3e4",
+        "on-primary-fixed": "#00164e",
+        "secondary-fixed-dim": "#4edea3",
+        "inverse-primary": "#b6c4ff",
+        "surface-tint": "#4059aa",
+        "on-tertiary-fixed-variant": "#773205",
+        "error-container": "#ffdad6",
+        "secondary": "#006c49",
+        "on-error": "#ffffff",
+        "on-primary-fixed-variant": "#264191",
+        "primary-container": "#1e3a8a",
+        "on-tertiary-fixed": "#341100",
+        "tertiary-fixed": "#ffdbcb",
+        "surface-container-low": "#f3f4f5",
+        "surface": "#f8f9fa",
+        "surface-bright": "#f8f9fa",
+        "tertiary-fixed-dim": "#ffb691",
+        "inverse-on-surface": "#f0f1f2",
+        "surface-container-high": "#e7e8e9",
+        "on-secondary-fixed-variant": "#005236",
+        "on-secondary": "#ffffff",
+        "outline-variant": "#c5c5d3",
+        "tertiary": "#4b1c00",
+        "primary-fixed-dim": "#b6c4ff",
+        "on-secondary-fixed": "#002113",
+        "surface-variant": "#e1e3e4",
+        "on-tertiary-container": "#f39461",
+        "tertiary-container": "#6e2c00",
+        "secondary-container": "#6cf8bb",
+        "on-primary-container": "#90a8ff",
+        "on-primary": "#ffffff",
+        "on-surface-variant": "#444651",
+        "inverse-surface": "#2e3132",
+        "error": "#ba1a1a",
+        "background": "#f8f9fa",
+        "on-background": "#191c1d",
+        "primary": "#00236f",
+        "outline": "#757682",
+        "on-surface": "#191c1d",
+        "primary-fixed": "#dce1ff",
+        "secondary-fixed": "#6ffbbe"
+      },
+      borderRadius: {
+        DEFAULT: "0.25rem",
+        lg: "1rem",
+        xl: "1.5rem",
+        "2xl": "1rem",
+        "3xl": "1.5rem",
+        full: "9999px"
+      },
+      fontFamily: {
+        headline: ["Manrope"],
+        body: ["Inter"],
+        label: ["Inter"]
+      }
+    },
+  },
+}
+</script>
+<style>
+  .material-symbols-outlined {
+    font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+  }
+  .hero-gradient, .primary-gradient, .cta-gradient {
+    background: linear-gradient(135deg, #00236f 0%, #1e3a8a 100%);
+  }
+  .glass-effect {
+    background: rgba(248, 249, 250, 0.8);
+    backdrop-filter: blur(12px);
+  }
+  .hide-scrollbar::-webkit-scrollbar { display: none; }
+  .hide-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+  body { font-family: 'Inter', sans-serif; min-height: max(884px, 100dvh); }
+  h1, h2, h3 { font-family: 'Manrope', sans-serif; }
+</style>
+{% block extra_head %}{% endblock %}
+</head>
+<body class="{% block body_class %}bg-surface text-on-surface min-h-screen pb-24{% endblock %}">
+
+{% block header %}
+<header class="bg-slate-50/80 dark:bg-slate-950/80 backdrop-blur-xl flex justify-between items-center px-6 py-4 w-full z-50 docked full-width top-0 sticky">
+  <div class="flex items-center gap-3">
+    <a href="{% url 'listings:home' %}">
+      <h1 class="text-xl font-black tracking-tight text-blue-900 dark:text-blue-500">LocaSafe</h1>
+    </a>
+  </div>
+  <div class="flex items-center gap-4">
+    <a href="{% url 'listings:list' %}">
+      <span class="material-symbols-outlined text-blue-900 dark:text-blue-400 hover:bg-slate-200/50 transition-colors rounded-full p-1">search</span>
+    </a>
+    {% if user.is_authenticated %}
+    <form method="post" action="{% url 'users:logout' %}" class="inline">
+      {% csrf_token %}
+      <button type="submit" class="text-xs font-bold text-primary hover:underline">Logout</button>
+    </form>
+    {% else %}
+    <a href="{% url 'users:login' %}" class="text-xs font-bold text-primary hover:underline">Login</a>
+    {% endif %}
+  </div>
+</header>
+{% endblock %}
+
+{% if messages %}
+<div class="px-6 py-2 space-y-2 z-40 relative">
+  {% for message in messages %}
+  <div class="rounded-xl px-4 py-3 text-sm font-medium
+    {% if message.tags == 'success' %}bg-secondary-container text-on-secondary-container
+    {% elif message.tags == 'error' %}bg-error-container text-on-error-container
+    {% else %}bg-surface-container-high text-on-surface{% endif %}">
+    {{ message }}
+  </div>
+  {% endfor %}
+</div>
+{% endif %}
+
+{% block content %}{% endblock %}
+
+{% block bottom_nav %}
+<nav class="bg-white/80 dark:bg-slate-900/80 backdrop-blur-xl docked full-width bottom-0 fixed rounded-t-3xl shadow-[0_-8px_30px_rgb(0,0,0,0.04)] fixed bottom-0 left-0 w-full z-50 flex justify-around items-center px-4 pb-6 pt-3">
+  <a class="flex flex-col items-center justify-center {% if request.resolver_match.url_name == 'home' %}bg-emerald-100/50 text-emerald-700 rounded-2xl{% else %}text-slate-400{% endif %} px-5 py-2" href="{% url 'listings:home' %}">
+    <span class="material-symbols-outlined" {% if request.resolver_match.url_name == 'home' %}style="font-variation-settings: 'FILL' 1;"{% endif %}>home</span>
+    <span class="text-[11px] font-medium uppercase tracking-wider mt-1">Home</span>
+  </a>
+  <a class="flex flex-col items-center justify-center {% if request.resolver_match.url_name == 'list' %}bg-emerald-100/50 text-emerald-700 rounded-2xl{% else %}text-slate-400{% endif %} px-5 py-2" href="{% url 'listings:list' %}">
+    <span class="material-symbols-outlined" {% if request.resolver_match.url_name == 'list' %}style="font-variation-settings: 'FILL' 1;"{% endif %}>search</span>
+    <span class="text-[11px] font-medium uppercase tracking-wider mt-1">Search</span>
+  </a>
+  {% if user.is_authenticated %}
+  <a class="flex flex-col items-center justify-center {% if request.resolver_match.url_name == 'create' %}bg-emerald-100/50 text-emerald-700 rounded-2xl{% else %}text-slate-400{% endif %} px-5 py-2" href="{% url 'listings:create' %}">
+    <span class="material-symbols-outlined" {% if request.resolver_match.url_name == 'create' %}style="font-variation-settings: 'FILL' 1;"{% endif %}>add_box</span>
+    <span class="text-[11px] font-medium uppercase tracking-wider mt-1">Post</span>
+  </a>
+  <a class="flex flex-col items-center justify-center {% if request.resolver_match.url_name == 'dashboard' %}bg-emerald-100/50 text-emerald-700 rounded-2xl{% else %}text-slate-400{% endif %} px-5 py-2" href="{% url 'listings:dashboard' %}">
+    <span class="material-symbols-outlined" {% if request.resolver_match.url_name == 'dashboard' %}style="font-variation-settings: 'FILL' 1;"{% endif %}>person</span>
+    <span class="text-[11px] font-medium uppercase tracking-wider mt-1">Account</span>
+  </a>
+  {% else %}
+  <a class="flex flex-col items-center justify-center text-slate-400 px-5 py-2" href="{% url 'users:login' %}">
+    <span class="material-symbols-outlined">person</span>
+    <span class="text-[11px] font-medium uppercase tracking-wider mt-1">Account</span>
+  </a>
+  {% endif %}
+</nav>
+{% endblock %}
+
+{% block fab %}{% endblock %}
+
+</body>
+</html>

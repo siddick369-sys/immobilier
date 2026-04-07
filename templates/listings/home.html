@@ -1,0 +1,154 @@
+{% extends "base.html" %}
+
+{% block title %}LocaSafe | Find Trusted Rental Homes{% endblock %}
+
+{% block content %}
+<main>
+  <!-- Hero Section -->
+  <section class="relative px-6 pt-8 pb-12 overflow-hidden">
+    <div class="max-w-md mx-auto">
+      <h2 class="text-4xl font-extrabold tracking-tight text-primary leading-tight mb-4">
+        Find trusted <br/>rental homes
+      </h2>
+      <p class="text-on-surface-variant mb-8 font-medium">Curated listings in Cameroon's most prestigious neighborhoods.</p>
+
+      <!-- Search Form -->
+      <form action="{% url 'listings:list' %}" method="get">
+        <div class="bg-surface-container-lowest p-5 rounded-xl shadow-[0_20px_50px_rgba(0,35,111,0.08)] space-y-4">
+          <div class="space-y-1">
+            <label class="text-[11px] font-bold uppercase tracking-widest text-primary/60 ml-1">Search</label>
+            <div class="bg-surface-container-high px-4 py-3 rounded-lg flex items-center gap-3">
+              <span class="material-symbols-outlined text-primary text-xl">search</span>
+              {{ form.q }}
+            </div>
+          </div>
+          <div class="grid grid-cols-2 gap-4">
+            <div class="space-y-1">
+              <label class="text-[11px] font-bold uppercase tracking-widest text-primary/60 ml-1">City</label>
+              <div class="bg-surface-container-high px-4 py-3 rounded-lg flex items-center gap-2">
+                {{ form.city }}
+              </div>
+            </div>
+            <div class="space-y-1">
+              <label class="text-[11px] font-bold uppercase tracking-widest text-primary/60 ml-1">Property Type</label>
+              <div class="bg-surface-container-high px-4 py-3 rounded-lg flex items-center gap-2">
+                {{ form.property_type }}
+              </div>
+            </div>
+          </div>
+          <button class="w-full hero-gradient text-on-primary py-4 rounded-lg font-bold tracking-wide active:scale-95 transition-transform flex items-center justify-center gap-2 shadow-lg shadow-primary/20" type="submit">
+            <span class="material-symbols-outlined text-xl">search</span>
+            Search Homes
+          </button>
+        </div>
+      </form>
+    </div>
+  </section>
+
+  <!-- Featured Listings -->
+  <section class="px-6 py-4">
+    <div class="flex items-end justify-between mb-6">
+      <div>
+        <span class="text-secondary font-bold text-xs uppercase tracking-[0.2em]">Exclusives</span>
+        <h3 class="text-2xl font-bold text-primary">Featured Listings</h3>
+      </div>
+      <a class="text-primary font-semibold text-sm underline decoration-2 underline-offset-4" href="{% url 'listings:list' %}">See all</a>
+    </div>
+
+    {% if featured_listings %}
+    <div class="space-y-8">
+      {% for listing in featured_listings %}
+      {% with primary_img=listing.get_primary_image %}
+      <div class="bg-surface-container-lowest rounded-xl overflow-hidden shadow-sm group">
+        <a href="{% url 'listings:detail' listing.pk %}">
+          <div class="relative h-64 overflow-hidden">
+            {% if primary_img %}
+            <img class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
+                 src="{{ primary_img.image.url }}" alt="{{ listing.title }}"/>
+            {% else %}
+            <div class="w-full h-full bg-surface-container-high flex items-center justify-center">
+              <span class="material-symbols-outlined text-5xl text-outline">home</span>
+            </div>
+            {% endif %}
+
+            {% if listing.is_verified %}
+            <div class="absolute top-4 left-4 bg-secondary-container text-on-secondary-container px-3 py-1.5 rounded-full flex items-center gap-1.5 text-xs font-bold shadow-sm backdrop-blur-md">
+              <span class="material-symbols-outlined text-sm" style="font-variation-settings: 'FILL' 1;">verified</span>
+              Verified by LocaSafe
+            </div>
+            {% endif %}
+
+            <div class="absolute bottom-4 right-4 bg-white/90 backdrop-blur-sm px-3 py-1 rounded-lg text-primary font-bold text-sm">
+              {{ listing.location.neighborhood }}
+            </div>
+          </div>
+        </a>
+        <div class="p-6">
+          <div class="flex justify-between items-start mb-2">
+            <h4 class="text-lg font-bold text-on-surface">{{ listing.title }}</h4>
+            <span class="text-primary font-black font-headline text-lg">
+              {{ listing.formatted_price }} FCFA<span class="text-xs font-medium text-on-surface-variant">/mo</span>
+            </span>
+          </div>
+          <p class="text-on-surface-variant text-sm mb-4 flex items-center gap-1">
+            <span class="material-symbols-outlined text-sm">location_on</span>
+            {{ listing.location }}
+          </p>
+          <div class="flex gap-2">
+            <a href="{% url 'listings:detail' listing.pk %}"
+               class="flex-1 bg-surface-container-high text-primary font-bold py-3 rounded-lg text-sm hover:bg-surface-dim transition-colors text-center">
+              Details
+            </a>
+            <a href="{% url 'listings:detail' listing.pk %}?show_phone=1"
+               class="flex-1 hero-gradient text-on-primary font-bold py-3 rounded-lg text-sm text-center">
+              Contact Agent
+            </a>
+          </div>
+        </div>
+      </div>
+      {% endwith %}
+      {% endfor %}
+    </div>
+    {% else %}
+    <div class="text-center py-12 text-on-surface-variant">
+      <span class="material-symbols-outlined text-5xl mb-4 block">home_work</span>
+      <p class="font-medium">No listings yet. Be the first to post one!</p>
+      {% if user.is_authenticated %}
+      <a href="{% url 'listings:create' %}" class="mt-4 inline-block hero-gradient text-on-primary px-6 py-3 rounded-xl font-bold">
+        Post a Listing
+      </a>
+      {% endif %}
+    </div>
+    {% endif %}
+  </section>
+
+  <!-- Popular Areas -->
+  {% if popular_areas %}
+  <section class="px-6 py-12 bg-surface-container-low">
+    <h3 class="text-xl font-bold text-primary mb-6">Popular Areas</h3>
+    <div class="grid grid-cols-2 gap-4">
+      {% for area in popular_areas %}
+      <a href="{% url 'listings:list' %}?city={{ area.city }}"
+         class="{% if forloop.last and forloop.counter|divisibleby:2 == False %}col-span-2 h-32{% else %}h-40{% endif %} relative rounded-xl overflow-hidden">
+        <div class="w-full h-full bg-gradient-to-br from-primary to-primary-container flex items-center justify-center">
+          <div class="absolute inset-0 bg-black/40 flex items-center justify-center">
+            <span class="text-white font-bold tracking-tight text-lg">{{ area.neighborhood }}</span>
+          </div>
+        </div>
+      </a>
+      {% endfor %}
+    </div>
+  </section>
+  {% endif %}
+</main>
+{% endblock %}
+
+{% block fab %}
+{% if user.is_authenticated %}
+<div class="fixed bottom-28 right-6 z-40">
+  <a href="{% url 'listings:create' %}" class="w-14 h-14 hero-gradient text-on-primary rounded-full shadow-2xl flex items-center justify-center active:scale-90 transition-transform">
+    <span class="material-symbols-outlined text-2xl">add</span>
+  </a>
+</div>
+{% endif %}
+{% endblock %}

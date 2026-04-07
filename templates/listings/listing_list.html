@@ -1,0 +1,156 @@
+{% extends "base.html" %}
+
+{% block title %}LocaSafe | Search Results{% endblock %}
+
+{% block content %}
+<main class="max-w-md mx-auto pb-24">
+
+  <!-- Search Header & Filters -->
+  <section class="px-6 py-4 bg-surface-container-low space-y-4">
+    <div class="flex items-center justify-between">
+      <h2 class="font-headline font-bold text-primary text-lg">
+        {% if search_city %}Results in {{ search_city }}{% else %}All Listings{% endif %}
+        <span class="text-on-surface-variant font-normal text-sm ml-2">({{ total_count }})</span>
+      </h2>
+    </div>
+
+    <!-- Search Bar -->
+    <form action="{% url 'listings:list' %}" method="get" class="space-y-3">
+      <div class="bg-surface-container-lowest px-4 py-3 rounded-lg flex items-center gap-3 border border-outline-variant/20">
+        <span class="material-symbols-outlined text-primary text-xl">search</span>
+        {{ form.q }}
+      </div>
+
+      <!-- Filter Row -->
+      <div class="grid grid-cols-2 gap-3">
+        <div class="bg-surface-container-lowest px-3 py-2 rounded-lg border border-outline-variant/20">
+          {{ form.city }}
+        </div>
+        <div class="bg-surface-container-lowest px-3 py-2 rounded-lg border border-outline-variant/20">
+          {{ form.property_type }}
+        </div>
+      </div>
+      <div class="grid grid-cols-2 gap-3">
+        <div class="bg-surface-container-lowest px-3 py-2 rounded-lg border border-outline-variant/20 flex items-center gap-1">
+          <span class="text-primary font-bold text-xs">FCFA</span>
+          {{ form.price_min }}
+        </div>
+        <div class="bg-surface-container-lowest px-3 py-2 rounded-lg border border-outline-variant/20 flex items-center gap-1">
+          <span class="text-primary font-bold text-xs">FCFA</span>
+          {{ form.price_max }}
+        </div>
+      </div>
+      <button type="submit" class="w-full hero-gradient text-on-primary py-3 rounded-lg font-bold text-sm active:scale-95 transition-transform">
+        Apply Filters
+      </button>
+    </form>
+
+    <!-- Active Filters -->
+    {% if active_filters %}
+    <div class="flex gap-2 overflow-x-auto hide-scrollbar">
+      {% for label, value in active_filters %}
+      <div class="bg-surface-container-lowest px-4 py-2 rounded-full border border-outline-variant/20 flex items-center gap-2 flex-shrink-0">
+        <span class="text-xs font-medium text-on-surface-variant">{{ label }}: {{ value }}</span>
+      </div>
+      {% endfor %}
+      <a href="{% url 'listings:list' %}" class="bg-error-container px-4 py-2 rounded-full border border-outline-variant/20 flex items-center gap-1 flex-shrink-0">
+        <span class="text-xs font-medium text-on-error-container">Clear all</span>
+        <span class="material-symbols-outlined text-sm text-on-error-container">close</span>
+      </a>
+    </div>
+    {% endif %}
+  </section>
+
+  <!-- Results -->
+  <section class="px-6 py-6 space-y-6">
+    {% for listing in page_obj %}
+    {% with primary_img=listing.get_primary_image %}
+    <a href="{% url 'listings:detail' listing.pk %}" class="block bg-surface-container-lowest rounded-xl overflow-hidden border-b border-surface-container-high pb-4">
+      <div class="relative h-64 w-full">
+        {% if primary_img %}
+        <img alt="{{ listing.title }}"
+             class="w-full h-full object-cover rounded-xl"
+             src="{{ primary_img.image.url }}"/>
+        {% else %}
+        <div class="w-full h-full bg-surface-container-high rounded-xl flex items-center justify-center">
+          <span class="material-symbols-outlined text-5xl text-outline">home</span>
+        </div>
+        {% endif %}
+
+        {% if listing.is_verified %}
+        <div class="absolute bottom-4 left-4">
+          <div class="bg-secondary-container text-on-secondary-container px-3 py-1 rounded-full text-xs font-bold flex items-center gap-1 shadow-sm">
+            <span class="material-symbols-outlined text-xs" style="font-variation-settings: 'FILL' 1;">verified</span>
+            VERIFIED BY LOCASAFE
+          </div>
+        </div>
+        {% endif %}
+      </div>
+      <div class="mt-4 px-1">
+        <div>
+          <h3 class="font-headline font-extrabold text-2xl text-primary">
+            {{ listing.formatted_price }} FCFA <span class="text-sm font-normal text-on-surface-variant">/mo</span>
+          </h3>
+          <p class="text-on-surface-variant font-medium flex items-center gap-1 mt-1">
+            <span class="material-symbols-outlined text-sm">location_on</span>
+            {{ listing.location }}
+          </p>
+          <p class="text-on-surface-variant text-sm mt-1 font-medium">{{ listing.title }}</p>
+        </div>
+        <div class="flex gap-4 mt-4 border-t border-surface-container-low pt-4">
+          <div class="flex items-center gap-1.5 text-on-surface-variant">
+            <span class="material-symbols-outlined text-lg">home_work</span>
+            <span class="text-sm font-medium">{{ listing.get_property_type_display }}</span>
+          </div>
+          {% if listing.is_verified %}
+          <div class="flex items-center gap-1.5 text-on-secondary-container">
+            <span class="material-symbols-outlined text-lg" style="font-variation-settings: 'FILL' 1;">verified</span>
+            <span class="text-sm font-medium">Verified</span>
+          </div>
+          {% endif %}
+          <div class="flex items-center gap-1.5 {% if listing.is_available %}text-on-secondary-container{% else %}text-outline{% endif %}">
+            <span class="material-symbols-outlined text-lg">{{ listing.is_available|yesno:"check_circle,key" }}</span>
+            <span class="text-sm font-medium">{{ listing.get_status_display }}</span>
+          </div>
+        </div>
+      </div>
+    </a>
+    {% endwith %}
+    {% empty %}
+    <div class="text-center py-16 text-on-surface-variant">
+      <span class="material-symbols-outlined text-6xl mb-4 block">search_off</span>
+      <p class="font-bold text-xl mb-2">No properties found</p>
+      <p class="text-sm">Try adjusting your filters or search terms.</p>
+      <a href="{% url 'listings:list' %}" class="mt-4 inline-block text-primary font-bold underline">Clear filters</a>
+    </div>
+    {% endfor %}
+
+    <!-- Pagination -->
+    {% if page_obj.has_other_pages %}
+    <div class="pt-6 pb-12 text-center space-y-4">
+      <div class="flex justify-center gap-3">
+        {% if page_obj.has_previous %}
+        <a href="?{% for key, val in request.GET.items %}{% if key != 'page' %}{{ key }}={{ val }}&{% endif %}{% endfor %}page={{ page_obj.previous_page_number }}"
+           class="bg-surface-container-high text-primary font-bold py-3 px-6 rounded-xl transition-all">
+          ← Previous
+        </a>
+        {% endif %}
+        {% if page_obj.has_next %}
+        <a href="?{% for key, val in request.GET.items %}{% if key != 'page' %}{{ key }}={{ val }}&{% endif %}{% endfor %}page={{ page_obj.next_page_number }}"
+           class="bg-primary hover:bg-primary-container text-on-primary font-bold py-3 px-10 rounded-xl transition-all shadow-lg shadow-primary/20 active:scale-95">
+          Load More Results
+        </a>
+        {% endif %}
+      </div>
+      <p class="text-on-surface-variant text-sm">
+        Showing {{ page_obj.start_index }}–{{ page_obj.end_index }} of {{ total_count }} properties
+      </p>
+    </div>
+    {% elif page_obj %}
+    <p class="text-center text-on-surface-variant text-sm py-4">
+      Showing all {{ total_count }} propert{{ total_count|pluralize:"y,ies" }}
+    </p>
+    {% endif %}
+  </section>
+</main>
+{% endblock %}

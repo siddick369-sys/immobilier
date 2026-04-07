@@ -1,0 +1,185 @@
+{% extends "base.html" %}
+
+{% block title %}{% if action == 'Edit' %}Edit Listing{% else %}Create Listing{% endif %} | LocaSafe{% endblock %}
+
+{% block body_class %}bg-surface font-body text-on-surface min-h-screen pb-32{% endblock %}
+
+{% block content %}
+<main class="max-w-4xl mx-auto px-6 py-8">
+  <header class="mb-10">
+    <h2 class="text-3xl font-extrabold font-headline text-primary mb-2">
+      {% if action == 'Edit' %}Edit Listing{% else %}Create Listing{% endif %}
+    </h2>
+    <p class="text-on-surface-variant">Post your property to the most trusted real estate network in Cameroon.</p>
+  </header>
+
+  {% if form.non_field_errors %}
+  <div class="mb-6 bg-error-container text-on-error-container px-4 py-3 rounded-xl text-sm font-medium">
+    {% for error in form.non_field_errors %}{{ error }}{% endfor %}
+  </div>
+  {% endif %}
+
+  <form method="post" enctype="multipart/form-data" class="space-y-8">
+    {% csrf_token %}
+
+    <!-- Media Upload -->
+    <section class="bg-surface-container-low p-1 rounded-xl">
+      <div class="bg-surface-container-lowest p-8 rounded-lg shadow-sm">
+        <h3 class="text-lg font-bold font-headline mb-6 text-primary">Media</h3>
+        {{ formset.management_form }}
+        <div class="grid grid-cols-2 md:grid-cols-4 gap-4">
+          {% for img_form in formset %}
+          <div class="image-form-slot">
+            {% if img_form.instance.pk %}
+            <!-- Existing image -->
+            <div class="relative aspect-square rounded-xl bg-surface-container overflow-hidden group">
+              <img class="w-full h-full object-cover"
+                   src="{{ img_form.instance.image.url }}"
+                   alt="Image {{ forloop.counter }}"/>
+              <label class="absolute bottom-2 left-2 flex items-center gap-1 bg-white/80 rounded-full px-2 py-1 cursor-pointer text-xs font-medium">
+                {{ img_form.is_primary }} Primary
+              </label>
+              <label class="absolute top-2 right-2 bg-error/80 text-white rounded-full p-1 cursor-pointer">
+                {{ img_form.DELETE }}
+                <span class="material-symbols-outlined text-sm">delete</span>
+              </label>
+            </div>
+            {% else %}
+            <!-- Upload slot -->
+            <label class="aspect-square border-2 border-dashed border-outline-variant/30 rounded-xl flex flex-col items-center justify-center bg-surface-container-low hover:bg-surface-container-high transition-colors cursor-pointer group relative overflow-hidden">
+              <span class="material-symbols-outlined text-primary text-3xl mb-2">add_a_photo</span>
+              <span class="text-xs font-medium text-on-surface-variant font-label uppercase tracking-widest">
+                {% if forloop.first %}Main Photo{% else %}Add Photo{% endif %}
+              </span>
+              <div class="hidden">{{ img_form.image }}</div>
+              {% for hidden in img_form.hidden_fields %}{{ hidden }}{% endfor %}
+            </label>
+            {% endif %}
+            {% if img_form.errors %}
+            <p class="text-xs text-error mt-1">{{ img_form.errors }}</p>
+            {% endif %}
+          </div>
+          {% endfor %}
+        </div>
+        <p class="mt-4 text-xs text-on-surface-variant font-label">Upload high-quality images of the interior and exterior.</p>
+      </div>
+    </section>
+
+    <!-- Property Information -->
+    <section class="bg-surface-container-low p-1 rounded-xl">
+      <div class="bg-surface-container-lowest p-8 rounded-lg shadow-sm space-y-6">
+        <h3 class="text-lg font-bold font-headline mb-2 text-primary">Property Information</h3>
+
+        <!-- Title -->
+        <div class="space-y-2">
+          <label class="block text-sm font-bold font-headline text-on-surface">Listing Title</label>
+          {{ form.title }}
+          {% if form.title.errors %}<p class="text-xs text-error">{{ form.title.errors.0 }}</p>{% endif %}
+        </div>
+
+        <!-- Type + Location -->
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+          <div class="space-y-2">
+            <label class="block text-sm font-bold font-headline text-on-surface">Property Type</label>
+            <div class="relative">
+              {{ form.property_type }}
+              <span class="material-symbols-outlined absolute right-4 top-4 pointer-events-none text-outline">expand_more</span>
+            </div>
+            {% if form.property_type.errors %}<p class="text-xs text-error">{{ form.property_type.errors.0 }}</p>{% endif %}
+          </div>
+          <div class="space-y-2">
+            <label class="block text-sm font-bold font-headline text-on-surface">City</label>
+            <div class="relative">
+              {{ form.city }}
+              <span class="material-symbols-outlined absolute right-4 top-4 pointer-events-none text-outline">location_on</span>
+            </div>
+            {% if form.city.errors %}<p class="text-xs text-error">{{ form.city.errors.0 }}</p>{% endif %}
+          </div>
+        </div>
+
+        <!-- Neighborhood -->
+        <div class="space-y-2">
+          <label class="block text-sm font-bold font-headline text-on-surface">Neighborhood</label>
+          {{ form.neighborhood }}
+          {% if form.neighborhood.errors %}<p class="text-xs text-error">{{ form.neighborhood.errors.0 }}</p>{% endif %}
+        </div>
+
+        <!-- Price -->
+        <div class="space-y-2">
+          <label class="block text-sm font-bold font-headline text-on-surface">Price (FCFA / Month)</label>
+          <div class="relative">
+            {{ form.price }}
+            <span class="absolute right-4 top-4 font-bold text-primary-container text-sm">FCFA / Month</span>
+          </div>
+          {% if form.price.errors %}<p class="text-xs text-error">{{ form.price.errors.0 }}</p>{% endif %}
+        </div>
+
+        <!-- Contact Phone -->
+        <div class="space-y-2">
+          <label class="block text-sm font-bold font-headline text-on-surface">Contact Phone</label>
+          {{ form.contact_phone }}
+          {% if form.contact_phone.errors %}<p class="text-xs text-error">{{ form.contact_phone.errors.0 }}</p>{% endif %}
+        </div>
+
+        <!-- Status -->
+        <div class="space-y-2">
+          <label class="block text-sm font-bold font-headline text-on-surface">Status</label>
+          <div class="relative">
+            {{ form.status }}
+            <span class="material-symbols-outlined absolute right-4 top-4 pointer-events-none text-outline">expand_more</span>
+          </div>
+          {% if form.status.errors %}<p class="text-xs text-error">{{ form.status.errors.0 }}</p>{% endif %}
+        </div>
+
+        <!-- Description -->
+        <div class="space-y-2">
+          <label class="block text-sm font-bold font-headline text-on-surface">Description</label>
+          {{ form.description }}
+          {% if form.description.errors %}<p class="text-xs text-error">{{ form.description.errors.0 }}</p>{% endif %}
+        </div>
+      </div>
+    </section>
+
+    <!-- LocaSafe Verification Notice -->
+    <section class="bg-secondary-container/20 p-8 rounded-xl flex items-start gap-4">
+      <span class="material-symbols-outlined text-on-secondary-container">verified_user</span>
+      <div>
+        <h4 class="font-bold text-on-secondary-container font-headline">LocaSafe Verification</h4>
+        <p class="text-sm text-on-secondary-container/80 mt-1">Our team will review your listing and may schedule a site visit to verify the property. Verified listings receive 5x more inquiries.</p>
+      </div>
+    </section>
+
+    <button class="w-full primary-gradient h-16 rounded-lg text-white font-headline font-bold text-lg shadow-lg hover:shadow-xl transition-all duration-300 flex items-center justify-center gap-3 active:scale-95" type="submit">
+      {% if action == 'Edit' %}Update Listing{% else %}Post Property Listing{% endif %}
+      <span class="material-symbols-outlined">arrow_forward</span>
+    </button>
+
+    {% if listing %}
+    <a href="{% url 'listings:detail' listing.pk %}" class="block w-full text-center text-on-surface-variant text-sm py-2 hover:text-primary">
+      Cancel
+    </a>
+    {% endif %}
+  </form>
+</main>
+
+<script>
+// Wire up file inputs to show preview
+document.querySelectorAll('.image-form-slot input[type=file]').forEach(input => {
+  input.addEventListener('change', function() {
+    const slot = this.closest('.image-form-slot');
+    const label = slot.querySelector('label');
+    if (this.files && this.files[0]) {
+      const reader = new FileReader();
+      reader.onload = e => {
+        label.style.backgroundImage = `url('${e.target.result}')`;
+        label.style.backgroundSize = 'cover';
+        label.style.backgroundPosition = 'center';
+        label.querySelector('.material-symbols-outlined').style.display = 'none';
+        label.querySelector('span:not(.material-symbols-outlined)').style.display = 'none';
+      };
+      reader.readAsDataURL(this.files[0]);
+    }
+  });
+});
+</script>
+{% endblock %}
