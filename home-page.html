@@ -1,0 +1,285 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>LocaSafe | Find Trusted Rental Homes</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;600;700;800&amp;family=Inter:wght@400;500;600&amp;family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+          darkMode: "class",
+          theme: {
+            extend: {
+              "colors": {
+                      "surface-container": "#edeeef",
+                      "on-secondary-container": "#00714d",
+                      "on-tertiary": "#ffffff",
+                      "surface-container-lowest": "#ffffff",
+                      "surface-dim": "#d9dadb",
+                      "on-error-container": "#93000a",
+                      "surface-container-highest": "#e1e3e4",
+                      "on-primary-fixed": "#00164e",
+                      "secondary-fixed-dim": "#4edea3",
+                      "inverse-primary": "#b6c4ff",
+                      "surface-tint": "#4059aa",
+                      "on-tertiary-fixed-variant": "#773205",
+                      "error-container": "#ffdad6",
+                      "secondary": "#006c49",
+                      "on-error": "#ffffff",
+                      "on-primary-fixed-variant": "#264191",
+                      "primary-container": "#1e3a8a",
+                      "on-tertiary-fixed": "#341100",
+                      "tertiary-fixed": "#ffdbcb",
+                      "surface-container-low": "#f3f4f5",
+                      "surface": "#f8f9fa",
+                      "surface-bright": "#f8f9fa",
+                      "tertiary-fixed-dim": "#ffb691",
+                      "inverse-on-surface": "#f0f1f2",
+                      "surface-container-high": "#e7e8e9",
+                      "on-secondary-fixed-variant": "#005236",
+                      "on-secondary": "#ffffff",
+                      "outline-variant": "#c5c5d3",
+                      "tertiary": "#4b1c00",
+                      "primary-fixed-dim": "#b6c4ff",
+                      "on-secondary-fixed": "#002113",
+                      "surface-variant": "#e1e3e4",
+                      "on-tertiary-container": "#f39461",
+                      "tertiary-container": "#6e2c00",
+                      "secondary-container": "#6cf8bb",
+                      "on-primary-container": "#90a8ff",
+                      "on-primary": "#ffffff",
+                      "on-surface-variant": "#444651",
+                      "inverse-surface": "#2e3132",
+                      "error": "#ba1a1a",
+                      "background": "#f8f9fa",
+                      "on-background": "#191c1d",
+                      "primary": "#00236f",
+                      "outline": "#757682",
+                      "on-surface": "#191c1d",
+                      "primary-fixed": "#dce1ff",
+                      "secondary-fixed": "#6ffbbe"
+              },
+              "borderRadius": {
+                      "DEFAULT": "0.25rem",
+                      "lg": "1rem",
+                      "xl": "1.5rem",
+                      "full": "9999px"
+              },
+              "fontFamily": {
+                      "headline": ["Manrope"],
+                      "body": ["Inter"],
+                      "label": ["Inter"]
+              }
+            },
+          },
+        }
+    </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        .hero-gradient {
+            background: linear-gradient(135deg, #00236f 0%, #1e3a8a 100%);
+        }
+        body { font-family: 'Inter', sans-serif; }
+        h1, h2, h3 { font-family: 'Manrope', sans-serif; }
+    </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="bg-surface text-on-surface min-h-screen pb-24">
+<!-- TopAppBar -->
+<header class="bg-slate-50/80 dark:bg-slate-950/80 backdrop-blur-xl flex justify-between items-center px-6 py-4 w-full z-50 docked full-width top-0 sticky">
+<div class="flex items-center gap-3">
+<span class="material-symbols-outlined text-blue-900 dark:text-blue-400" data-icon="menu">menu</span>
+<h1 class="text-xl font-black tracking-tight text-blue-900 dark:text-blue-500">LocaSafe</h1>
+</div>
+<div class="flex items-center gap-4">
+<span class="material-symbols-outlined text-blue-900 dark:text-blue-400 hover:bg-slate-200/50 dark:hover:bg-slate-800/50 transition-colors rounded-full p-1" data-icon="search">search</span>
+</div>
+</header>
+<main>
+<!-- Hero Section -->
+<section class="relative px-6 pt-8 pb-12 overflow-hidden">
+<div class="max-w-md mx-auto">
+<h2 class="text-4xl font-extrabold tracking-tight text-primary leading-tight mb-4">
+                    Find trusted <br/>rental homes
+                </h2>
+<p class="text-on-surface-variant mb-8 font-medium">Curated listings in Cameroon's most prestigious neighborhoods.</p>
+<!-- Modern Search Bar (Asymmetric/Layered) -->
+<div class="bg-surface-container-lowest p-5 rounded-xl shadow-[0_20px_50px_rgba(0,35,111,0.08)] space-y-4">
+<div class="space-y-1">
+<label class="text-[11px] font-bold uppercase tracking-widest text-primary/60 ml-1">Location</label>
+<div class="bg-surface-container-high px-4 py-3 rounded-lg flex items-center gap-3">
+<span class="material-symbols-outlined text-primary text-xl" data-icon="location_on">location_on</span>
+<input class="bg-transparent border-none focus:ring-0 w-full text-on-surface font-medium placeholder:text-outline" placeholder="e.g. Bastos, Yaoundé" type="text"/>
+</div>
+</div>
+<div class="grid grid-cols-2 gap-4">
+<div class="space-y-1">
+<label class="text-[11px] font-bold uppercase tracking-widest text-primary/60 ml-1">Price Range</label>
+<div class="bg-surface-container-high px-4 py-3 rounded-lg flex items-center gap-2">
+<span class="text-primary font-bold text-sm">FCFA</span>
+<input class="bg-transparent border-none focus:ring-0 w-full text-on-surface font-medium placeholder:text-outline text-sm" placeholder="Any" type="text"/>
+</div>
+</div>
+<div class="space-y-1">
+<label class="text-[11px] font-bold uppercase tracking-widest text-primary/60 ml-1">Property Type</label>
+<div class="bg-surface-container-high px-4 py-3 rounded-lg flex items-center gap-2">
+<input class="bg-transparent border-none focus:ring-0 w-full text-on-surface font-medium placeholder:text-outline text-sm" placeholder="Apartment" type="text"/>
+</div>
+</div>
+</div>
+<button class="w-full hero-gradient text-on-primary py-4 rounded-lg font-bold tracking-wide active:scale-95 transition-transform flex items-center justify-center gap-2 shadow-lg shadow-primary/20">
+<span class="material-symbols-outlined text-xl" data-icon="search">search</span>
+                        Search Homes
+                    </button>
+</div>
+</div>
+</section>
+<!-- Featured Listings -->
+<section class="px-6 py-4">
+<div class="flex items-end justify-between mb-6">
+<div>
+<span class="text-secondary font-bold text-xs uppercase tracking-[0.2em]">Exclusives</span>
+<h3 class="text-2xl font-bold text-primary">Featured Listings</h3>
+</div>
+<a class="text-primary font-semibold text-sm underline decoration-2 underline-offset-4" href="#">See all</a>
+</div>
+<div class="space-y-8">
+<!-- Property Card 1 -->
+<div class="bg-surface-container-lowest rounded-xl overflow-hidden shadow-sm group">
+<div class="relative h-64 overflow-hidden">
+<img class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" data-alt="Modern minimalist luxury apartment interior in Bastos with large windows, designer furniture and warm natural lighting" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCpTYpbL-xZ4sReHLRPgQJtrZT8r_fGIr-w3YNdaJi_A6gAMRYr1UBKqBHCeoKcA3Lp-ebzNz5ghBzKxWWFD20__p1AECAYyHpwEOGaV8g-ozT2GBGxRrzHFfQQyXLuE_flarVxMro3z71-ylp17kow4vryf1GTP2Uj2bxj0VuwyXRzir3Vao6lXZUMsaZEp2f4_wnTh_kHppMYAikLLRmhZzTRodh4hUO51PDGj7NdBcDXa-uutlRMuUl_drBBv2Ffz_IJjq1CmTw"/>
+<div class="absolute top-4 left-4 bg-secondary-container text-on-secondary-container px-3 py-1.5 rounded-full flex items-center gap-1.5 text-xs font-bold shadow-sm backdrop-blur-md">
+<span class="material-symbols-outlined text-sm" data-icon="verified" style="font-variation-settings: 'FILL' 1;">verified</span>
+                            Verified by LocaSafe
+                        </div>
+<div class="absolute bottom-4 right-4 bg-white/90 backdrop-blur-sm px-3 py-1 rounded-lg text-primary font-bold text-sm">
+                            Bastos
+                        </div>
+</div>
+<div class="p-6">
+<div class="flex justify-between items-start mb-2">
+<h4 class="text-lg font-bold text-on-surface">Luxury 3BR Penthouse</h4>
+<span class="text-primary font-black font-headline text-lg">450.000 FCFA<span class="text-xs font-medium text-on-surface-variant">/mo</span></span>
+</div>
+<div class="flex items-center gap-4 text-on-surface-variant text-sm mb-4">
+<div class="flex items-center gap-1">
+<span class="material-symbols-outlined text-lg" data-icon="bed">bed</span>
+                                3 Beds
+                            </div>
+<div class="flex items-center gap-1">
+<span class="material-symbols-outlined text-lg" data-icon="bathtub">bathtub</span>
+                                2 Baths
+                            </div>
+<div class="flex items-center gap-1">
+<span class="material-symbols-outlined text-lg" data-icon="square_foot">square_foot</span>
+                                180 m²
+                            </div>
+</div>
+<div class="flex gap-2">
+<button class="flex-1 bg-surface-container-high text-primary font-bold py-3 rounded-lg text-sm hover:bg-surface-dim transition-colors">Details</button>
+<button class="flex-1 hero-gradient text-on-primary font-bold py-3 rounded-lg text-sm">Contact Agent</button>
+</div>
+</div>
+</div>
+<!-- Property Card 2 -->
+<div class="bg-surface-container-lowest rounded-xl overflow-hidden shadow-sm group">
+<div class="relative h-64 overflow-hidden">
+<img class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" data-alt="Contemporary apartment building in Bonamoussadi with sleek balconies and lush palm trees under a bright blue sky" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCDH9EmM8SQwQCyUyzev-CrKpaCMLO3trZlR3h4DXJ_ypZKXR_9YGwf2ouIe33A4sGxf4jO68tOwPfSnfDI3DOFpDyG2c9mntc1ssrMOyUI9cf0baJSYzcMJkxsijwT30UvV9ZBc_Pnk3hBou9l1yvBaqDcXAnAPeUTlI-jPhEItfXuE4Szf3AqwNqHORLJG67jT5IcBuJHvvHfDY_-7NE49dvOJSQYMfMqq0ki84QQV07Rby2L2gITbgeFMTAoA9R7Upv8kPlI9lw"/>
+<div class="absolute top-4 left-4 bg-secondary-container text-on-secondary-container px-3 py-1.5 rounded-full flex items-center gap-1.5 text-xs font-bold shadow-sm backdrop-blur-md">
+<span class="material-symbols-outlined text-sm" data-icon="verified" style="font-variation-settings: 'FILL' 1;">verified</span>
+                            Verified by LocaSafe
+                        </div>
+<div class="absolute bottom-4 right-4 bg-white/90 backdrop-blur-sm px-3 py-1 rounded-lg text-primary font-bold text-sm">
+                            Bonamoussadi
+                        </div>
+</div>
+<div class="p-6">
+<div class="flex justify-between items-start mb-2">
+<h4 class="text-lg font-bold text-on-surface">Modern Studio Loft</h4>
+<span class="text-primary font-black font-headline text-lg">250.000 FCFA<span class="text-xs font-medium text-on-surface-variant">/mo</span></span>
+</div>
+<div class="flex items-center gap-4 text-on-surface-variant text-sm mb-4">
+<div class="flex items-center gap-1">
+<span class="material-symbols-outlined text-lg" data-icon="bed">bed</span>
+                                1 Bed
+                            </div>
+<div class="flex items-center gap-1">
+<span class="material-symbols-outlined text-lg" data-icon="bathtub">bathtub</span>
+                                1 Bath
+                            </div>
+<div class="flex items-center gap-1">
+<span class="material-symbols-outlined text-lg" data-icon="square_foot">square_foot</span>
+                                65 m²
+                            </div>
+</div>
+<div class="flex gap-2">
+<button class="flex-1 bg-surface-container-high text-primary font-bold py-3 rounded-lg text-sm hover:bg-surface-dim transition-colors">Details</button>
+<button class="flex-1 hero-gradient text-on-primary font-bold py-3 rounded-lg text-sm">Contact Agent</button>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- Neighbourhood Grid -->
+<section class="px-6 py-12 bg-surface-container-low">
+<h3 class="text-xl font-bold text-primary mb-6">Popular Areas</h3>
+<div class="grid grid-cols-2 gap-4">
+<div class="relative h-40 rounded-xl overflow-hidden">
+<img class="w-full h-full object-cover" data-alt="Vibrant street scene in Douala with tropical vegetation and modern urban residential architecture" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBbwZCzw0fVdzdD523CnYqxUlHD1OobzjMSxD0vQ3pCNunTvSXTfjUsQ2WUKQ2WqpiY4sejc5KTvJGDPsxQ_McWMos2DyvJbJTIsqb8LRDKaeHicaNurldoJquGaVUA3oUAhM-gKW5w3dpV3RtVW5HwrJeOGU1zrc7O91XSfqlffGBZa0EEw-iC7jQhTQT9CP8pAj-5sqzd1yYbEAOZdQcIuOqwDRNazi3pZdM3Smr6fMRUTwxo-oVJHwlLtK_KiNscgqwrFDsCXZk"/>
+<div class="absolute inset-0 bg-black/40 flex items-center justify-center">
+<span class="text-white font-bold tracking-tight">Akwa</span>
+</div>
+</div>
+<div class="relative h-40 rounded-xl overflow-hidden">
+<img class="w-full h-full object-cover" data-alt="Upscale gated community villas in Bastos area of Yaounde with manicured gardens and white walls" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAXLs6Uhrz4HTm_MBAYFrXoKzGNsGwuhaohIXrxxdz9OACaFjOt31U7KX1qW4sN4PUwPgddCWzCtzBj7XdmSu5-4e4A_ZItKqg6iwdmh5etbxHSAk0rDcCycd8FhN5bIGeh77ibyPTQHWMBgg6uhjRP2nhFMZ4jDUX1wsEV8st6yw2twYjIxDVo4UrrTwjGLIg67oJNNMKiaZznCZYy6kQSDOnX9b3qc8SSijmrQpGgZDX_UAIA_vnM-gNI9NGjMgvCzgPNogadyvg"/>
+<div class="absolute inset-0 bg-black/40 flex items-center justify-center">
+<span class="text-white font-bold tracking-tight">Bastos</span>
+</div>
+</div>
+<div class="relative h-32 rounded-xl overflow-hidden col-span-2">
+<img class="w-full h-full object-cover" data-alt="Panoramic view of Bonamoussadi residential district at sunset with warm amber sky" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBG5FH_OozS6Uquv4TquYfyCKAIFBi6Ht2xfhg44L9Bli0_polTnckSO2NztE2MvZQzUjVEBa5b1A3w0-aK63YSc0zOQ8F0PbzwD1gaxVZ7jhBgkikhs7yuaJwL6T4rs7CNwQWkHApUwPLfTCnPDOesYtT-k_ZBTMYsmlqZ7UNlegcRJPddgzNcxgPN1QGWC6hVzukd2Y3DMDXE86K6dzZhqYXFYbv-CQhgL2RH1pTgHA9bfjBDIIBXaYmRkK_9bBOxnv26zAvxbqY"/>
+<div class="absolute inset-0 bg-black/40 flex items-center justify-center">
+<span class="text-white font-bold tracking-tight text-lg">Bonamoussadi</span>
+</div>
+</div>
+</div>
+</section>
+</main>
+<!-- BottomNavBar -->
+<nav class="bg-white/80 dark:bg-slate-900/80 backdrop-blur-xl docked full-width bottom-0 fixed rounded-t-3xl shadow-[0_-8px_30px_rgb(0,0,0,0.04)] fixed bottom-0 left-0 w-full z-50 flex justify-around items-center px-4 pb-6 pt-3">
+<!-- Home Active -->
+<a class="flex flex-col items-center justify-center bg-emerald-100/50 dark:bg-emerald-900/30 text-emerald-700 dark:text-emerald-400 rounded-2xl px-5 py-2 scale-90 transition-transform duration-200" href="#">
+<span class="material-symbols-outlined" data-icon="home" style="font-variation-settings: 'FILL' 1;">home</span>
+<span class="text-[11px] font-medium font-inter uppercase tracking-wider mt-1">Home</span>
+</a>
+<!-- Search Inactive -->
+<a class="flex flex-col items-center justify-center text-slate-400 dark:text-slate-500 px-5 py-2 hover:text-blue-800 dark:hover:text-blue-300" href="#">
+<span class="material-symbols-outlined" data-icon="search">search</span>
+<span class="text-[11px] font-medium font-inter uppercase tracking-wider mt-1">Search</span>
+</a>
+<!-- Saved Inactive -->
+<a class="flex flex-col items-center justify-center text-slate-400 dark:text-slate-500 px-5 py-2 hover:text-blue-800 dark:hover:text-blue-300" href="#">
+<span class="material-symbols-outlined" data-icon="favorite">favorite</span>
+<span class="text-[11px] font-medium font-inter uppercase tracking-wider mt-1">Saved</span>
+</a>
+<!-- Account Inactive -->
+<a class="flex flex-col items-center justify-center text-slate-400 dark:text-slate-500 px-5 py-2 hover:text-blue-800 dark:hover:text-blue-300" href="#">
+<span class="material-symbols-outlined" data-icon="person">person</span>
+<span class="text-[11px] font-medium font-inter uppercase tracking-wider mt-1">Account</span>
+</a>
+</nav>
+<!-- Contextual FAB - Restricted as per Shell visibility rules (only on top level) -->
+<div class="fixed bottom-28 right-6">
+<button class="w-14 h-14 hero-gradient text-on-primary rounded-full shadow-2xl flex items-center justify-center active:scale-90 transition-transform">
+<span class="material-symbols-outlined text-2xl" data-icon="add">add</span>
+</button>
+</div>
+</body></html>

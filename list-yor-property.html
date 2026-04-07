@@ -1,0 +1,215 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>LocaSafe | Create New Listing</title>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;600;700;800&amp;family=Inter:wght@400;500;600&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            "colors": {
+                    "surface-container": "#edeeef",
+                    "on-secondary-container": "#00714d",
+                    "on-tertiary": "#ffffff",
+                    "surface-container-lowest": "#ffffff",
+                    "surface-dim": "#d9dadb",
+                    "on-error-container": "#93000a",
+                    "surface-container-highest": "#e1e3e4",
+                    "on-primary-fixed": "#00164e",
+                    "secondary-fixed-dim": "#4edea3",
+                    "inverse-primary": "#b6c4ff",
+                    "surface-tint": "#4059aa",
+                    "on-tertiary-fixed-variant": "#773205",
+                    "error-container": "#ffdad6",
+                    "secondary": "#006c49",
+                    "on-error": "#ffffff",
+                    "on-primary-fixed-variant": "#264191",
+                    "primary-container": "#1e3a8a",
+                    "on-tertiary-fixed": "#341100",
+                    "tertiary-fixed": "#ffdbcb",
+                    "surface-container-low": "#f3f4f5",
+                    "surface": "#f8f9fa",
+                    "surface-bright": "#f8f9fa",
+                    "tertiary-fixed-dim": "#ffb691",
+                    "inverse-on-surface": "#f0f1f2",
+                    "surface-container-high": "#e7e8e9",
+                    "on-secondary-fixed-variant": "#005236",
+                    "on-secondary": "#ffffff",
+                    "outline-variant": "#c5c5d3",
+                    "tertiary": "#4b1c00",
+                    "primary-fixed-dim": "#b6c4ff",
+                    "on-secondary-fixed": "#002113",
+                    "surface-variant": "#e1e3e4",
+                    "on-tertiary-container": "#f39461",
+                    "tertiary-container": "#6e2c00",
+                    "secondary-container": "#6cf8bb",
+                    "on-primary-container": "#90a8ff",
+                    "on-primary": "#ffffff",
+                    "on-surface-variant": "#444651",
+                    "inverse-surface": "#2e3132",
+                    "error": "#ba1a1a",
+                    "background": "#f8f9fa",
+                    "on-background": "#191c1d",
+                    "primary": "#00236f",
+                    "outline": "#757682",
+                    "on-surface": "#191c1d",
+                    "primary-fixed": "#dce1ff",
+                    "secondary-fixed": "#6ffbbe"
+            },
+            "borderRadius": {
+                    "DEFAULT": "0.25rem",
+                    "lg": "1rem",
+                    "xl": "1.5rem",
+                    "full": "9999px"
+            },
+            "fontFamily": {
+                    "headline": ["Manrope"],
+                    "body": ["Inter"],
+                    "label": ["Inter"]
+            }
+          },
+        },
+      }
+    </script>
+<style>
+      .material-symbols-outlined {
+        font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+      }
+      .glass-effect {
+        backdrop-filter: blur(12px);
+        -webkit-backdrop-filter: blur(12px);
+      }
+      .primary-gradient {
+        background: linear-gradient(135deg, #00236f 0%, #1e3a8a 100%);
+      }
+    </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="bg-surface font-body text-on-surface min-h-screen pb-32">
+<header class="bg-slate-50/80 dark:bg-slate-950/80 backdrop-blur-xl sticky top-0 z-50 flex justify-between items-center px-6 py-4 w-full shadow-none">
+<div class="flex items-center gap-3">
+<span class="material-symbols-outlined text-blue-900 dark:text-blue-400" data-icon="menu">menu</span>
+<h1 class="text-xl font-black tracking-tight text-blue-900 dark:text-blue-500 font-headline">LocaSafe</h1>
+</div>
+<div class="flex items-center gap-4">
+<span class="material-symbols-outlined text-blue-900 dark:text-blue-400" data-icon="search">search</span>
+</div>
+</header>
+<main class="max-w-4xl mx-auto px-6 py-8">
+<header class="mb-10">
+<h2 class="text-3xl font-extrabold font-headline text-primary mb-2">Create Listing</h2>
+<p class="text-on-surface-variant">Post your property to the most trusted real estate network in Cameroon.</p>
+</header>
+<form class="space-y-8">
+<section class="bg-surface-container-low p-1 rounded-xl">
+<div class="bg-surface-container-lowest p-8 rounded-lg shadow-sm">
+<h3 class="text-lg font-bold font-headline mb-6 text-primary">Media</h3>
+<div class="grid grid-cols-2 md:grid-cols-4 gap-4">
+<div class="aspect-square border-2 border-dashed border-outline-variant/30 rounded-xl flex flex-col items-center justify-center bg-surface-container-low hover:bg-surface-container-high transition-colors cursor-pointer group">
+<span class="material-symbols-outlined text-primary text-3xl mb-2" data-icon="add_a_photo">add_a_photo</span>
+<span class="text-xs font-medium text-on-surface-variant font-label uppercase tracking-widest">Main Photo</span>
+</div>
+<div class="aspect-square rounded-xl bg-surface-container overflow-hidden">
+<img class="w-full h-full object-cover" data-alt="Modern architecture luxury apartment exterior with clean glass balconies and warm evening lighting" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBFDhRt7BlWMurco0i461q7BJN3xqcv55xjT-Eq6he_Ez_-IBTQQN2rCMeL2Nag37req4sRd9PZinaztmYe-4BSPg032oYDqMLgTh4vQSzY-ujaApSd6nP4y1MGasVmvyUBErzQ8g-vldTqcFZ3WILmBUF6vyHm8Cf1FRla8E1fgCAGthPPKc4K3_lxIN-1_AfzzrKpxRZBG_2VnWheUcbnWElyVYRwuvDPjlfTKE76kJ8iPiWD1s4K4tWi7DuSPQqYB_Rx9b3XOc4"/>
+</div>
+<div class="aspect-square rounded-xl bg-surface-container overflow-hidden">
+<img class="w-full h-full object-cover" data-alt="Minimalist living room interior with contemporary furniture and natural light streaming through large windows" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBRpSzMrxn2J6RZKMPkuBXLssBDU6d5yhraSVmRwsMjOMWHgUm5K2D755rAAoYyZDnVNXN_GoKGQOh1k9AGLpqVWcIRPR0hift2Y2GF2jQD5wXQKgFhH7nW7QHFgGPrWAGRq4eoisnzaUpG21n-ZG1A0DrjUJtuvhptbFJH3DmWLzxify4ReGdwuzFYpbMYGTx4Nvjuk3hDCWaX-lLNW7O_QuF4yQ4JE_HBnFQ4naQRZxiyRTt8ozHHyr3CwUnh6uDJAQ1KZjLny98"/>
+</div>
+<div class="aspect-square border-2 border-dashed border-outline-variant/30 rounded-xl flex items-center justify-center bg-surface-container-low cursor-pointer">
+<span class="material-symbols-outlined text-outline" data-icon="add">add</span>
+</div>
+</div>
+<p class="mt-4 text-xs text-on-surface-variant font-label">Upload at least 3 high-quality images of the interior and exterior.</p>
+</div>
+</section>
+<section class="bg-surface-container-low p-1 rounded-xl">
+<div class="bg-surface-container-lowest p-8 rounded-lg shadow-sm space-y-6">
+<h3 class="text-lg font-bold font-headline mb-6 text-primary">Property Information</h3>
+<div class="space-y-2">
+<label class="block text-sm font-bold font-headline text-on-surface">Listing Title</label>
+<input class="w-full h-14 bg-surface-container-high border-none rounded-lg px-4 font-body text-on-surface placeholder:text-outline focus:ring-2 focus:ring-primary/20 transition-all" placeholder="e.g. Modern 3-Bedroom Apartment in Bastos" type="text"/>
+</div>
+<div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+<div class="space-y-2">
+<label class="block text-sm font-bold font-headline text-on-surface">Property Type</label>
+<div class="relative">
+<select class="w-full h-14 bg-surface-container-high border-none rounded-lg px-4 font-body text-on-surface appearance-none focus:ring-2 focus:ring-primary/20 cursor-pointer">
+<option>Apartment</option>
+<option>House / Villa</option>
+<option>Studio</option>
+<option>Office Space</option>
+<option>Land / Plot</option>
+</select>
+<span class="material-symbols-outlined absolute right-4 top-4 pointer-events-none text-outline" data-icon="expand_more">expand_more</span>
+</div>
+</div>
+<div class="space-y-2">
+<label class="block text-sm font-bold font-headline text-on-surface">Neighborhood</label>
+<div class="relative">
+<select class="w-full h-14 bg-surface-container-high border-none rounded-lg px-4 font-body text-on-surface appearance-none focus:ring-2 focus:ring-primary/20 cursor-pointer">
+<option>Bastos, Yaoundé</option>
+<option>Akwa, Douala</option>
+<option>Bonapriso, Douala</option>
+<option>Ngousso, Yaoundé</option>
+<option>Golf, Yaoundé</option>
+<option>Other Neighborhood</option>
+</select>
+<span class="material-symbols-outlined absolute right-4 top-4 pointer-events-none text-outline" data-icon="location_on">location_on</span>
+</div>
+</div>
+</div>
+<div class="space-y-2">
+<label class="block text-sm font-bold font-headline text-on-surface">Price (FCFA)</label>
+<div class="relative">
+<input class="w-full h-14 bg-surface-container-high border-none rounded-lg px-4 font-headline text-lg font-bold text-primary focus:ring-2 focus:ring-primary/20 transition-all" placeholder="250.000" type="number"/>
+<span class="absolute right-4 top-4 font-bold text-primary-container">FCFA / Month</span>
+</div>
+</div>
+<div class="space-y-2">
+<label class="block text-sm font-bold font-headline text-on-surface">Description</label>
+<textarea class="w-full bg-surface-container-high border-none rounded-lg p-4 font-body text-on-surface focus:ring-2 focus:ring-primary/20 transition-all" placeholder="Describe the property's unique features, proximity to roads, security details, and amenities..." rows="5"></textarea>
+</div>
+</div>
+</section>
+<section class="bg-secondary-container/20 p-8 rounded-xl flex items-start gap-4">
+<span class="material-symbols-outlined text-on-secondary-container" data-icon="verified_user">verified_user</span>
+<div>
+<h4 class="font-bold text-on-secondary-container font-headline">LocaSafe Verification</h4>
+<p class="text-sm text-on-secondary-container/80 mt-1">Our team will review your listing and may schedule a site visit to verify the property. Verified listings receive 5x more inquiries.</p>
+</div>
+</section>
+<button class="w-full primary-gradient h-16 rounded-lg text-white font-headline font-bold text-lg shadow-lg hover:shadow-xl transition-all duration-300 flex items-center justify-center gap-3 active:scale-95" type="submit">
+                Post Property Listing
+                <span class="material-symbols-outlined" data-icon="arrow_forward">arrow_forward</span>
+</button>
+</form>
+</main>
+<nav class="fixed bottom-0 left-0 w-full z-50 flex justify-around items-center px-4 pb-6 pt-3 bg-white/80 dark:bg-slate-900/80 backdrop-blur-xl shadow-[0_-8px_30px_rgb(0,0,0,0.04)] rounded-t-3xl md:hidden">
+<a class="flex flex-col items-center justify-center text-slate-400 dark:text-slate-500 px-5 py-2 hover:text-blue-800 transition-colors" href="#">
+<span class="material-symbols-outlined" data-icon="home">home</span>
+<span class="text-[11px] font-medium font-inter uppercase tracking-wider mt-1">Home</span>
+</a>
+<a class="flex flex-col items-center justify-center text-slate-400 dark:text-slate-500 px-5 py-2 hover:text-blue-800 transition-colors" href="#">
+<span class="material-symbols-outlined" data-icon="search">search</span>
+<span class="text-[11px] font-medium font-inter uppercase tracking-wider mt-1">Search</span>
+</a>
+<a class="flex flex-col items-center justify-center bg-emerald-100/50 dark:bg-emerald-900/30 text-emerald-700 dark:text-emerald-400 rounded-2xl px-5 py-2 scale-90 transition-transform duration-200" href="#">
+<span class="material-symbols-outlined" data-icon="add_box" style="font-variation-settings: 'FILL' 1;">add_box</span>
+<span class="text-[11px] font-medium font-inter uppercase tracking-wider mt-1">Post</span>
+</a>
+<a class="flex flex-col items-center justify-center text-slate-400 dark:text-slate-500 px-5 py-2 hover:text-blue-800 transition-colors" href="#">
+<span class="material-symbols-outlined" data-icon="person">person</span>
+<span class="text-[11px] font-medium font-inter uppercase tracking-wider mt-1">Account</span>
+</a>
+</nav>
+</body></html>

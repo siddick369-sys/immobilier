@@ -1,0 +1,276 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>LocaSafe | Property Listings</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;600;700;800&amp;family=Inter:wght@400;500;600&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "surface-container": "#edeeef",
+                        "on-secondary-container": "#00714d",
+                        "on-tertiary": "#ffffff",
+                        "surface-container-lowest": "#ffffff",
+                        "surface-dim": "#d9dadb",
+                        "on-error-container": "#93000a",
+                        "surface-container-highest": "#e1e3e4",
+                        "on-primary-fixed": "#00164e",
+                        "secondary-fixed-dim": "#4edea3",
+                        "inverse-primary": "#b6c4ff",
+                        "surface-tint": "#4059aa",
+                        "on-tertiary-fixed-variant": "#773205",
+                        "error-container": "#ffdad6",
+                        "secondary": "#006c49",
+                        "on-error": "#ffffff",
+                        "on-primary-fixed-variant": "#264191",
+                        "primary-container": "#1e3a8a",
+                        "on-tertiary-fixed": "#341100",
+                        "tertiary-fixed": "#ffdbcb",
+                        "surface-container-low": "#f3f4f5",
+                        "surface": "#f8f9fa",
+                        "surface-bright": "#f8f9fa",
+                        "tertiary-fixed-dim": "#ffb691",
+                        "inverse-on-surface": "#f0f1f2",
+                        "surface-container-high": "#e7e8e9",
+                        "on-secondary-fixed-variant": "#005236",
+                        "on-secondary": "#ffffff",
+                        "outline-variant": "#c5c5d3",
+                        "tertiary": "#4b1c00",
+                        "primary-fixed-dim": "#b6c4ff",
+                        "on-secondary-fixed": "#002113",
+                        "surface-variant": "#e1e3e4",
+                        "on-tertiary-container": "#f39461",
+                        "tertiary-container": "#6e2c00",
+                        "secondary-container": "#6cf8bb",
+                        "on-primary-container": "#90a8ff",
+                        "on-primary": "#ffffff",
+                        "on-surface-variant": "#444651",
+                        "inverse-surface": "#2e3132",
+                        "error": "#ba1a1a",
+                        "background": "#f8f9fa",
+                        "on-background": "#191c1d",
+                        "primary": "#00236f",
+                        "outline": "#757682",
+                        "on-surface": "#191c1d",
+                        "primary-fixed": "#dce1ff",
+                        "secondary-fixed": "#6ffbbe"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.25rem",
+                        "lg": "0.5rem",
+                        "xl": "0.75rem",
+                        "full": "9999px"
+                    },
+                    "fontFamily": {
+                        "headline": ["Manrope"],
+                        "body": ["Inter"],
+                        "label": ["Inter"]
+                    }
+                },
+            },
+        }
+    </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        .hide-scrollbar::-webkit-scrollbar {
+            display: none;
+        }
+        .hide-scrollbar {
+            -ms-overflow-style: none;
+            scrollbar-width: none;
+        }
+    </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="bg-surface font-body text-on-surface">
+<header class="bg-slate-50/80 dark:bg-slate-950/80 backdrop-blur-xl flex justify-between items-center px-6 py-4 w-full z-50 docked full-width top-0 sticky">
+<div class="flex items-center gap-3">
+<span class="material-symbols-outlined text-blue-900 dark:text-blue-400">menu</span>
+<h1 class="text-xl font-black tracking-tight text-blue-900 dark:text-blue-500 font-headline">LocaSafe</h1>
+</div>
+<div class="flex items-center gap-4">
+<span class="material-symbols-outlined text-blue-900 dark:text-blue-400">search</span>
+</div>
+</header>
+<main class="max-w-md mx-auto pb-24">
+<section class="px-6 py-4 bg-surface-container-low space-y-4">
+<div class="flex items-center justify-between">
+<h2 class="font-headline font-bold text-primary text-lg">Results in Douala</h2>
+<button class="flex items-center gap-1 text-on-surface-variant text-sm font-medium">
+<span class="material-symbols-outlined text-sm">tune</span>
+                    Filter
+                </button>
+</div>
+<div class="flex gap-2 overflow-x-auto hide-scrollbar">
+<div class="bg-surface-container-lowest px-4 py-2 rounded-full border border-outline-variant/20 flex items-center gap-2 flex-shrink-0">
+<span class="text-xs font-medium text-on-surface-variant">Price: 50k - 200k</span>
+<span class="material-symbols-outlined text-sm">close</span>
+</div>
+<div class="bg-surface-container-lowest px-4 py-2 rounded-full border border-outline-variant/20 flex items-center gap-2 flex-shrink-0">
+<span class="text-xs font-medium text-on-surface-variant">Apartment</span>
+<span class="material-symbols-outlined text-sm">close</span>
+</div>
+<div class="bg-surface-container-lowest px-4 py-2 rounded-full border border-outline-variant/20 flex items-center gap-2 flex-shrink-0">
+<span class="text-xs font-medium text-on-surface-variant">2+ Rooms</span>
+<span class="material-symbols-outlined text-sm">close</span>
+</div>
+</div>
+</section>
+<section class="px-6 py-6 space-y-6">
+<div class="bg-surface-container-lowest rounded-xl overflow-hidden shadow-none border-b border-surface-container-high pb-4">
+<div class="relative h-64 w-full">
+<img alt="Modern apartment" class="w-full h-full object-cover rounded-xl" data-alt="Modern minimalist luxury apartment building facade in a sunny tropical urban setting with palm trees and blue sky" src="https://lh3.googleusercontent.com/aida-public/AB6AXuC7m1GvGHe8viyblr-Ef1jKzh4829MAEwyeEe3nDTqkHF9CW9lpdrDhoEOK6TY-Bica3IeFggvigAGTW2xJlEOF7yaodLOj8TTAtw23esnDVo5ZHY1jw3g-HXVu3rnBtyyUEaE5k8dHQr3lieHgmaq0yPoxTv00eXYUzgRLKVehDm416jiTeSugFOJPViIjXSk2ub19NBGuimC5GboIwNaQg1ggE2NlZZEBPK7ZoGj5iHyoXEfn6GnkN68tbbHT4mxWa_D-8dzNlvM"/>
+<div class="absolute top-4 right-4 bg-white/90 backdrop-blur-sm p-2 rounded-full shadow-sm">
+<span class="material-symbols-outlined text-primary" style="font-variation-settings: 'FILL' 1;">favorite</span>
+</div>
+<div class="absolute bottom-4 left-4">
+<div class="bg-secondary-container text-on-secondary-container px-3 py-1 rounded-full text-xs font-bold flex items-center gap-1 shadow-sm">
+<span class="material-symbols-outlined text-xs" style="font-variation-settings: 'FILL' 1;">verified</span>
+                            VERIFIED BY LOCASAFE
+                        </div>
+</div>
+</div>
+<div class="mt-4 px-1">
+<div class="flex justify-between items-start">
+<div>
+<h3 class="font-headline font-extrabold text-2xl text-primary">150.000 FCFA <span class="text-sm font-normal text-on-surface-variant">/mo</span></h3>
+<p class="text-on-surface-variant font-medium flex items-center gap-1 mt-1">
+<span class="material-symbols-outlined text-sm">location_on</span>
+                                Akwa, Douala
+                            </p>
+</div>
+</div>
+<div class="flex gap-4 mt-4 border-t border-surface-container-low pt-4">
+<div class="flex items-center gap-1.5 text-on-surface-variant">
+<span class="material-symbols-outlined text-lg">bed</span>
+<span class="text-sm font-medium">2 Rooms</span>
+</div>
+<div class="flex items-center gap-1.5 text-on-surface-variant">
+<span class="material-symbols-outlined text-lg">bathtub</span>
+<span class="text-sm font-medium">1 Bath</span>
+</div>
+<div class="flex items-center gap-1.5 text-on-surface-variant">
+<span class="material-symbols-outlined text-lg">square_foot</span>
+<span class="text-sm font-medium">85 m²</span>
+</div>
+</div>
+</div>
+</div>
+<div class="bg-surface-container-lowest rounded-xl overflow-hidden shadow-none border-b border-surface-container-high pb-4">
+<div class="relative h-64 w-full">
+<img alt="Elegant studio" class="w-full h-full object-cover rounded-xl" data-alt="Contemporary interior of a bright spacious living room with large windows showing lush greenery and high ceilings" src="https://lh3.googleusercontent.com/aida-public/AB6AXuC5L-koGsMrpJCWp91-5F5zKEln9YFi4IfTZP14XFOCwhO-r002K1nGnzBrpVnsdAwGKoOO2qrGocAP3pM1nnHO_gw_4Eo81Q82ix3-uOsxKnz801Ttz7OXh3_xh2vadMX4DQo3sY8MyuJ7NX1vY7RCzLyf4O7SERSJuIV4XvseebLSdewdkKztMJJNnPVnhGdUgamNxiAdb3FSwEWLXI4CDjLSgDwCq0vI_L8ufs7O835S7sFgWddr75zQ5j3J6wKvUUs5ihRz1NM"/>
+<div class="absolute top-4 right-4 bg-white/90 backdrop-blur-sm p-2 rounded-full shadow-sm">
+<span class="material-symbols-outlined text-on-surface-variant">favorite</span>
+</div>
+<div class="absolute bottom-4 left-4">
+<div class="bg-secondary-container text-on-secondary-container px-3 py-1 rounded-full text-xs font-bold flex items-center gap-1 shadow-sm">
+<span class="material-symbols-outlined text-xs" style="font-variation-settings: 'FILL' 1;">verified</span>
+                            VERIFIED BY LOCASAFE
+                        </div>
+</div>
+</div>
+<div class="mt-4 px-1">
+<div class="flex justify-between items-start">
+<div>
+<h3 class="font-headline font-extrabold text-2xl text-primary">225.000 FCFA <span class="text-sm font-normal text-on-surface-variant">/mo</span></h3>
+<p class="text-on-surface-variant font-medium flex items-center gap-1 mt-1">
+<span class="material-symbols-outlined text-sm">location_on</span>
+                                Bonapriso, Douala
+                            </p>
+</div>
+</div>
+<div class="flex gap-4 mt-4 border-t border-surface-container-low pt-4">
+<div class="flex items-center gap-1.5 text-on-surface-variant">
+<span class="material-symbols-outlined text-lg">bed</span>
+<span class="text-sm font-medium">3 Rooms</span>
+</div>
+<div class="flex items-center gap-1.5 text-on-surface-variant">
+<span class="material-symbols-outlined text-lg">bathtub</span>
+<span class="text-sm font-medium">2 Baths</span>
+</div>
+<div class="flex items-center gap-1.5 text-on-surface-variant">
+<span class="material-symbols-outlined text-lg">home</span>
+<span class="text-sm font-medium">120 m²</span>
+</div>
+</div>
+</div>
+</div>
+<div class="bg-surface-container-lowest rounded-xl overflow-hidden shadow-none border-b border-surface-container-high pb-4">
+<div class="relative h-64 w-full">
+<img alt="Gated residence" class="w-full h-full object-cover rounded-xl" data-alt="Luxury gated villa entrance with modern architectural lines, vibrant bougainvillea flowers and premium stone paving" src="https://lh3.googleusercontent.com/aida-public/AB6AXuC9LN4K4eVZ3UnBx8o_e7Z8BsIxSjcYKW-p9PYsGGgXDPf87pSolkqYTv5D6CKdwO0jUWYc8VxF6Ci9sNUu5VqYvnu4SplAiFiKqW4z54FiWDj2rW15vZkFBpzEFgF3PWm4XP-7-ntNkgzmd_-92cNipaJTIWgKjBCf3ghJNin4RBhrZGDmpq4Lg6b2kr5TTHnbEbW41rNsS2g7iFZtmLJpS63jyaQgK1y5az2s4TdWWtN0MGC6b8YfNJ0V1aM_V0csHTdseCwfn1U"/>
+<div class="absolute top-4 right-4 bg-white/90 backdrop-blur-sm p-2 rounded-full shadow-sm">
+<span class="material-symbols-outlined text-on-surface-variant">favorite</span>
+</div>
+<div class="absolute bottom-4 left-4">
+<div class="bg-secondary-container text-on-secondary-container px-3 py-1 rounded-full text-xs font-bold flex items-center gap-1 shadow-sm">
+<span class="material-symbols-outlined text-xs" style="font-variation-settings: 'FILL' 1;">verified</span>
+                            VERIFIED BY LOCASAFE
+                        </div>
+</div>
+</div>
+<div class="mt-4 px-1">
+<div class="flex justify-between items-start">
+<div>
+<h3 class="font-headline font-extrabold text-2xl text-primary">85.000 FCFA <span class="text-sm font-normal text-on-surface-variant">/mo</span></h3>
+<p class="text-on-surface-variant font-medium flex items-center gap-1 mt-1">
+<span class="material-symbols-outlined text-sm">location_on</span>
+                                Logpom, Douala
+                            </p>
+</div>
+</div>
+<div class="flex gap-4 mt-4 border-t border-surface-container-low pt-4">
+<div class="flex items-center gap-1.5 text-on-surface-variant">
+<span class="material-symbols-outlined text-lg">bed</span>
+<span class="text-sm font-medium">Studio</span>
+</div>
+<div class="flex items-center gap-1.5 text-on-surface-variant">
+<span class="material-symbols-outlined text-lg">garage</span>
+<span class="text-sm font-medium">Parking</span>
+</div>
+<div class="flex items-center gap-1.5 text-on-surface-variant">
+<span class="material-symbols-outlined text-lg">security</span>
+<span class="text-sm font-medium">Secure</span>
+</div>
+</div>
+</div>
+</div>
+<div class="pt-6 pb-12 text-center">
+<button class="bg-primary hover:bg-primary-container text-on-primary font-bold py-4 px-10 rounded-xl transition-all shadow-lg shadow-primary/20 active:scale-95">
+                    Load More Results
+                </button>
+<p class="text-on-surface-variant text-sm mt-4">Showing 3 of 42 properties</p>
+</div>
+</section>
+</main>
+<nav class="fixed bottom-0 left-0 w-full z-50 flex justify-around items-center px-4 pb-6 pt-3 bg-white/80 dark:bg-slate-900/80 backdrop-blur-xl rounded-t-3xl shadow-[0_-8px_30px_rgb(0,0,0,0.04)]">
+<div class="flex flex-col items-center justify-center text-slate-400 dark:text-slate-500 px-5 py-2">
+<span class="material-symbols-outlined" data-icon="home">home</span>
+<span class="text-[11px] font-medium font-inter uppercase tracking-wider">Home</span>
+</div>
+<div class="flex flex-col items-center justify-center bg-emerald-100/50 dark:bg-emerald-900/30 text-emerald-700 dark:text-emerald-400 rounded-2xl px-5 py-2 scale-90 transition-transform duration-200">
+<span class="material-symbols-outlined" data-icon="search">search</span>
+<span class="text-[11px] font-medium font-inter uppercase tracking-wider">Search</span>
+</div>
+<div class="flex flex-col items-center justify-center text-slate-400 dark:text-slate-500 px-5 py-2">
+<span class="material-symbols-outlined" data-icon="favorite">favorite</span>
+<span class="text-[11px] font-medium font-inter uppercase tracking-wider">Saved</span>
+</div>
+<div class="flex flex-col items-center justify-center text-slate-400 dark:text-slate-500 px-5 py-2">
+<span class="material-symbols-outlined" data-icon="person">person</span>
+<span class="text-[11px] font-medium font-inter uppercase tracking-wider">Account</span>
+</div>
+</nav>
+</body></html>
